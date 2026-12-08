@@ -1,14 +1,12 @@
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-spotify_app := "com.spotify.Client"
-
 # Spotify and Spicetify manager
 agate-spicetify command="help":
     #!/usr/bin/env bash
     set -Eeuo pipefail
 
-    APP="{{ spotify_app }}"
+    APP="{{ "com.spotify.Client" }}"
     SPICETIFY="$HOME/.spicetify/spicetify"
     INSTALLER="https://raw.githubusercontent.com/spicetify/cli/main/install.sh"
 
