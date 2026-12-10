@@ -880,3 +880,30 @@ test -s "${DOC_DIR}/README.md"
 log "E-Z.Host KDE Purpose plugin installed successfully"
 echo "Plugin: ${PLUGIN_ROOT}"
 echo "Documentation: ${DOC_DIR}/README.md"
+
+
+# Disable the built-in Imgur Purpose plugin system-wide.
+log "Disabling Imgur Purpose plugin..."
+
+PURPOSE_CONFIG="/etc/xdg/purposerc"
+
+current_disabled="$(
+    kreadconfig6 --file "$PURPOSE_CONFIG" \
+        --group plugins \
+        --key disabled 2>/dev/null || true
+)"
+
+if ! grep -Fxq 'imgurplugin' < <(tr ',' '\n' <<< "$current_disabled"); then
+    if [[ -n "$current_disabled" ]]; then
+        current_disabled="${current_disabled},imgurplugin"
+    else
+        current_disabled="imgurplugin"
+    fi
+
+    kwriteconfig6 --file "$PURPOSE_CONFIG" \
+        --group plugins \
+        --key disabled \
+        "$current_disabled"
+fi
+
+log "Imgur Purpose plugin disabled system-wide."
