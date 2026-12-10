@@ -92,6 +92,7 @@ modules:
       - netbird.sh
       - portmaster.sh
       - whatpulse.sh
+      - ezhost-purpose.sh
   - type: script
     snippets:
       - "systemd-sysusers /usr/lib/sysusers.d/tor.conf"
