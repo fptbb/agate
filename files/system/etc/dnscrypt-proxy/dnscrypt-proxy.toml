@@ -2,13 +2,15 @@
 server_names = [
     # ODoH
     'odoh-cloudflare',
-    'odoh-snowstorm',
+    'dnscry.pt-odoh-saopaulo',
     'dnscry.pt-odoh-miami',
 
     # DNSCrypt
+    'dnscry.pt-saopaulo-ipv4',
     'dnscry.pt-miami-ipv4',
     'dnscry.pt-valdivia-ipv4',
     'dnscry.pt-lisbon02-ipv4',
+    'plan9dns-mx',
 ]
 
 # Uses standard port to avoid SELinux constraints
@@ -34,8 +36,8 @@ routes = [
         'odohrelay-sh2o',
     ] },
 
-    # Snowstorm: independent ODoH relay operators
-    { server_name = 'odoh-snowstorm', via = [
+    # dnscry.pt Sao Paulo ODoH
+    { server_name = 'dnscry.pt-odoh-saopaulo', via = [
         'odohrelay-crypto-sx',
         'odohrelay-numa',
         'odohrelay-sh2o',
@@ -49,15 +51,19 @@ routes = [
     ] },
 
     # Default route for DNSCrypt resolvers
-    # CryptoStorm and Scaleway are independent relay operators
+    # CryptoStorm, Scaleway and TidePeers are independent relay operators
     { server_name = '*', via = [
         'anon-cs-fl',
         'anon-scaleway-ams',
+        'anon-tidepeers',
     ] },
 ]
 
 # Never use incompatible resolvers directly
 skip_incompatible = true
+
+# Do not retrieve DNSCrypt certificates directly if relay retrieval fails
+direct_cert_fallback = false
 
 [sources]
 
