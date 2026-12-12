@@ -88,7 +88,6 @@ modules:
   - type: script
     scripts:
       - fido2.sh
-      - dnscrypt.sh
       - netbird.sh
       - portmaster.sh
       - whatpulse.sh

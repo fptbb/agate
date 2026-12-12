@@ -32,6 +32,12 @@ clean:
     sudo podman rmi {{ payload_ref }} -f || true
     sudo podman image prune -f
 
+
+test-dnscrypt:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    sudo dnscrypt-proxy -check -config ./files/system/etc/dnscrypt-proxy/dnscrypt-proxy.toml
+
 format-justfiles:
     #!/usr/bin/env bash
     set -euo pipefail
