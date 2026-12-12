@@ -9,57 +9,23 @@ alt-tags:
   - testing
 
 modules:
-  # Unlock KDE and QT packages to allow for newer versions than the base image provides.
+  # Remove all inherited Bazzite DNF5 versionlocks.
+  # Testing channel only; stable retains the original Bazzite locks.
   - type: script
     snippets:
       - |
         set -euo pipefail
 
-        echo "=== Removing KDE and Qt 6 version locks ==="
+        echo "=== Inherited Bazzite versionlocks ==="
+        dnf5 versionlock list
 
-        python3 - <<'PY'
-        from pathlib import Path
-        import re
+        echo "=== Clearing all DNF5 versionlocks ==="
+        dnf5 versionlock clear
 
-        path = Path("/etc/dnf/versionlock.toml")
-        content = path.read_text()
+        echo "=== Remaining versionlocks ==="
+        dnf5 versionlock list
 
-        sections = re.split(
-            r"(?=^\[\[packages\]\][ \t]*$)",
-            content,
-            flags=re.MULTILINE,
-        )
-
-        kept = [sections[0]]
-        removed = []
-
-        for section in sections[1:]:
-            match = re.search(
-                r'^name\s*=\s*"([^"]+)"',
-                section,
-                flags=re.MULTILINE,
-            )
-            if not match:
-                raise ValueError("Unrecognized versionlock entry")
-
-            name = match.group(1)
-
-            if name.startswith(("plasma-", "qt6-")):
-                removed.append(name)
-            else:
-                kept.append(section)
-
-        path.write_text("".join(kept))
-        print(f"Removed {len(removed)} KDE/Qt version locks")
-        PY
-
-        echo "=== Verifying remaining KDE locks ==="
-        if dnf5 versionlock list | grep -E '^Package name: (plasma-|qt6-)'; then
-          echo "ERROR: KDE/Qt version locks remain"
-          exit 1
-        fi
-
-        echo "=== Upgrading KDE Plasma ==="
+        echo "=== Upgrading KDE, Qt 6 and KDE Frameworks ==="
         dnf5 -y --refresh --best upgrade \
           'plasma-*' \
           'qt6-*' \
