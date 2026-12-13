@@ -16,7 +16,7 @@ modules:
       - |
         set -euo pipefail
         
-        dnf5 -y remove bazzite-updater
+        dnf5 -y remove bazzite-updater qt6-controllable
         
         echo "=== Inherited Bazzite versionlocks ==="
         dnf5 versionlock list
