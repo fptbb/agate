@@ -7,6 +7,16 @@ base-image: ghcr.io/ublue-os/bazzite-nvidia-open
 image-version: latest
 
 modules:
+
+  # Remove all inherited Bazzite DNF5 versionlocks.
+  - type: script
+    snippets:
+      - |
+        set -euo pipefail
+
+        dnf5 -y remove bazzite-updater qt6-controllable
+        dnf5 versionlock clear
+
   # Shared modules; see recipes/common-modules.yml
   - from-file: common-modules.yml
 
