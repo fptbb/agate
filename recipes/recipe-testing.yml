@@ -15,7 +15,9 @@ modules:
     snippets:
       - |
         set -euo pipefail
-
+        
+        dnf5 -y remove bazzite-updater
+        
         echo "=== Inherited Bazzite versionlocks ==="
         dnf5 versionlock list
 
