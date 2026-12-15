@@ -24,7 +24,7 @@ modules:
         - fido2-tools # command line tools for fido2 devices
         - gnupg2 # openpgp encryption and signing tools
         - fuse-encfs # encrypted filesystem support via fuse
-        - kleopatra # gpg key manager and certificate manager
+        # - kleopatra # gpg key manager and certificate manager
 
         # Development & Image Management
         - busybox # small and lightweight unix utilities for embedded systems
@@ -36,8 +36,8 @@ modules:
         - input-remapper # remap input devices and create custom profiles for games
 
         # Storage & File Management
-        - kde-partitionmanager # gui tool to manage disk partitions
-        - dolphin-plugins # dolphin integration for revision control systems, dropbox, and disk images
+        # - kde-partitionmanager # gui tool to manage disk partitions
+        # - dolphin-plugins # dolphin integration for revision control systems, dropbox, and disk images
 
         # Dotfiles, Automation & Secrets
         - chezmoi # manage your dotfiles across multiple machines
