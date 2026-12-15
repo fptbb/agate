@@ -74,56 +74,6 @@ sed -i \
     "s/^IMAGE_ID=.*/IMAGE_ID=\"agate-${IMAGE_VERSION}\"/" \
     "$OS_RELEASE"
 
-# -------------------------
-# yafti (first-boot portal)
-# -------------------------
-
-YAFTI_CONFIG="/usr/share/yafti/yafti.yml"
-sed -i 's/^title: Bazzite Portal/title: System Utilities/' "$YAFTI_CONFIG"
-
-# Avoid duplicating the Agate section if a build step executes twice.
-if ! grep -q 'title: "Agate Utilities"' "$YAFTI_CONFIG"; then
-    sed -i '/^screens:/a\
-  - title: "Agate Utilities"\
-    description: "Agate-specific installers and maintenance tools"\
-    actions:\
-      - id: "agate-devbox"\
-        title: "Install DevBox"\
-        description: "Installs DevBox for disposable development environments."\
-        default: false\
-        script: "ujust agate-devbox"\
-      - id: "dotfiles-update"\
-        title: "Update Dotfiles"\
-        description: "Pulls dotfiles changes from the repo and applies them locally. This can overwrite or remove local files."\
-        default: false\
-        script: "ujust dotfiles-update"\
-      - id: "dotfiles-apply"\
-        title: "Apply Dotfiles"\
-        description: "Applies the repo state to this system. This can overwrite or remove local files."\
-        default: false\
-        script: "ujust dotfiles-apply"\
-      - id: "dotfiles-status"\
-        title: "Dotfiles Status"\
-        description: "Shows what files are currently changed before syncing or applying."\
-        default: false\
-        script: "ujust dotfiles-status"\
-      - id: "dotfiles-diff"\
-        title: "Dotfiles Diff"\
-        description: "Shows the exact line-by-line changes before syncing or applying."\
-        default: false\
-        script: "ujust dotfiles-diff"\
-      - id: "dotfiles-sync"\
-        title: "Dotfiles Sync"\
-        description: "Pushes local computer changes into the dotfiles repo. Check status and diff first to avoid syncing unwanted changes."\
-        default: false\
-        script: "ujust dotfiles-sync"\
-      - id: "agate-gpg-reload"\
-        title: "Reload GPG Stack"\
-        description: "Restarts the smartcard and GPG services."\
-        default: false\
-        script: "ujust agate-gpg-reload"\
-' "$YAFTI_CONFIG"
-fi
 
 # -------------------------
 # Icons and branding
