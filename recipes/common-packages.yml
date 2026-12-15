@@ -11,10 +11,10 @@ modules:
 
         # System Utilities & CLI Enhancement
         - powerline-fonts # patched fonts with powerline symbols
-        - plasma-drkonqi # plasma crash handler for debugging applications
+        # - plasma-drkonqi # plasma crash handler for debugging applications
 
         # KDE Related
-        - plasma-union
+        # - plasma-union
         - qt6-qtwebsockets
         - qt6-qtwebsockets-devel
 
